@@ -1,0 +1,7 @@
+[
+  {"id":"invoice","parent":"batch"},
+  {"id":"batch","parent":"invoice"},
+  {"id":"summary","parent":"batch"},
+  {"id":"ledger"},
+  {"id":"line-7","parent":"ledger"}
+]

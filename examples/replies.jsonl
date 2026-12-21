@@ -1,0 +1,3 @@
+{"id":"urn:uuid:5531BD1D-0ABC-45B0-A450-934382DA4511","payload":{"message":"A root record."}}
+{"id":"response","payload":{"inReplyTo":"5531bd1d-0abc-45b0-a450-934382da4511"}}
+{"id":"follow-up","payload":{"inReplyTo":"response"}}

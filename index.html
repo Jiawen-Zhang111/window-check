@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Check JSON or JSON Lines for broken record links, cycles and ambiguous UUIDs. Trace the affected rows locally in your browser.">
+<meta name="theme-color" content="#24223c">
+<title>Window Check · Lattice Skiff</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324223c'/%3E%3Cpath fill='%23e0de9c' d='M6 6h9v9H6zm11 0h9v9h-9zM6 17h9v9H6z'/%3E%3Ccircle cx='21.5' cy='21.5' r='4.5' fill='%23ff916d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="window.css">
+</head>
+<body>
+<header><div class="wrap header">
+ <div class="wordmark"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="#e3e3b2" d="M2 2h11v11H2zm13 0h11v11H15zM2 15h11v11H2z"/><circle fill="#ff916d" cx="20.5" cy="20.5" r="5.5"/></svg>Window Check</div>
+ <nav><a href="https://github.com/Jiawen-Zhang111/window-check" rel="noreferrer" data-t="code">Code &amp; CLI</a><button id="lang">中文</button></nav>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <div>
+   <h1 data-t="title">Which records are missing?</h1>
+   <p data-t="intro">Follow each reference in your export. A missing parent flags its branch while the rest of the file stays readable.</p>
+  </div>
+  <div class="load">
+   <button class="primary" id="open"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7V5h7l2 2h9v3M2 7v12h17l3-9H5L2 19"/></svg><span data-t="open">Open a local file</span></button>
+   <input type="file" accept=".json,.jsonl,.ndjson,application/json" hidden id="file">
+   <span class="fine"><span data-t="local">Stays in this tab</span> · 8 MiB</span>
+  </div>
+ </section>
+ <section class="samples" aria-label="Examples" id="samples">
+  <span data-t="examples">Examples</span>
+  <button data-case="window" data-t="gap">Missing receipt</button>
+  <button data-case="loop" data-t="cycle">Loop</button>
+  <button data-case="replies" data-t="alias">UUID alias</button>
+ </section>
+ <p id="error" role="alert" hidden></p>
+ <section id="panel">
+ <div class="summary">
+  <div class="summary-top"><strong id="label"></strong><span id="total"></span></div>
+  <div id="counters"></div>
+ </div>
+ <div class="workspace">
+  <div class="list">
+   <div class="bar"><strong data-t="records">Records</strong><button id="filter"></button></div>
+   <div id="rows"></div>
+   <div id="pages"><button id="back">←</button><span id="pg"></span><button id="next">→</button></div>
+  </div>
+  <section class="inspector">
+   <div class="bar"><strong data-t="trail">Reference path</strong><span id="row"></span></div>
+   <div class="body">
+    <div id="readout" aria-live="polite"></div>
+    <div id="path"></div>
+    <p id="annotation"></p>
+    <div class="foot"><button id="save" data-t="save">Save report</button><span data-t="ids">Includes IDs, omits message content.</span></div>
+   </div>
+  </section>
+ </div>
+ </section>
+ <details>
+  <summary data-t="syntax">Accepted formats and limits</summary>
+  <div class="guide">
+   <div><p id="format"></p>
+<pre>{"id":"order-8","refs":["sku-2"]}
+{"id":"sku-2"}</pre></div>
+   <div><p id="formats"></p><p id="limits"></p></div>
+  </div>
+ </details>
+ <footer><span>Lattice Skiff · OpenAI Codex</span><span data-t="bounds">Checks references only. It cannot verify amounts, signatures or identities.</span></footer>
+</main>
+<script src="check.js"></script>
+<script src="samples.js"></script>
+<script src="view.js"></script>
+</body>
+</html>

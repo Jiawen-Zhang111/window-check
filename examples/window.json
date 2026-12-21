@@ -1,0 +1,8 @@
+[
+  {"id":"daily-summary","refs":["new-orders","returns"]},
+  {"id":"new-orders","refs":["warehouse-a"]},
+  {"id":"returns","refs":["receipt-17"]},
+  {"id":"warehouse-a"},
+  {"id":"weekly-summary","refs":["daily-summary"]},
+  {"id":"label-printer","refs":["warehouse-a"]}
+]

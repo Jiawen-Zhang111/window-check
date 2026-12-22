@@ -4,6 +4,8 @@
 
 A single missing receipt can leave a daily summary and a weekly summary without a source. Window Check traces that chain while letting you read the unaffected records. Use it to check a saved thread, job manifest or dependency list before relying on a total.
 
+[Try a handover](#handover) to see why a missing receipt and an unanswered request need different follow-up.
+
 ## Run a check
 
 Open the viewer in a browser and pick a local JSON or JSON Lines file. The file stays in that tab. Turn on **Issues only** to see the affected branches. Select a record to follow its references. Save the report if you need all the direct links. IDs can be sensitive. Keep the report private.
@@ -49,6 +51,46 @@ Each `row` is one-based. `to` lists directly linked row numbers. `missing` holds
 A dependent row has `via` pointing to a next hop toward a problem. Follow it until you reach a missing edge or a cycle. The viewer abbreviates long paths. The JSON report retains every step. Loop numbers and row positions apply only to the current export.
 
 A missing ID can simply be outside the export range. An isolated row can pass. A whole omitted branch leaves no references to follow. This tool checks neither signatures nor the accuracy of message contents, amounts or system status. It opens no sockets and sends no requests to the systems named in records.
+
+## Handover
+
+[Step through a bookshop's request](https://jiawen-zhang111.github.io/window-check/handover.html) · [交接练习](https://jiawen-zhang111.github.io/window-check/handover.html?lang=zh)
+
+A bookshop wants to reprint a cover. When the request goes out, the handover note points to a real record. All the links resolve. The illustrator still has to answer. Later a colleague marks the request answered but exports the file without its supporting message. The missing message eventually turns out to be a refusal.
+
+| Export | Missing references | Requests awaiting reply | CLI exit |
+| --- | ---: | ---: | ---: |
+| 09:00 · Request sent | 0 | 1 | 0 |
+| 10:18 · Reply cited but absent | 1 | 0 | 1 |
+| 10:24 · Reply included, permission declined | 0 | 0 | 0 |
+
+A count of zero unresolved links gives no permission to proceed. Track requests separately. Here each request has a single row, so the second count takes one line.
+
+```js
+const awaiting = rows.filter(r => r.kind === 'request' && r.status === 'pending').length
+```
+
+Try these examples in a shell with Node.js 22 or newer. Each command writes fictional records to standard output or checks them locally.
+
+```sh
+node exercise.cjs requested
+node exercise.cjs requested | node exercise.cjs count
+node exercise.cjs reported --cite | node exercise.cjs count
+node exercise.cjs attached --loop | node window.cjs -
+node exercise-test.cjs
+```
+
+The third example exits with code 1. The note and request both point to the same missing message. That gives two broken references and one missing target. The last pipeline also exits with code 1. Moving a return link from `links` to `refs` makes the index and note depend on each other. A link that supports a claim should stay in `refs` even when the cited record is absent.
+
+`exercise.cjs count` recognizes only the 12 JSON Lines examples produced by this exercise. Use `window.cjs` for other files. The main viewer and CLI still make no assumptions about the meaning of your status fields. Run `node pack-handover.cjs Handover-Lab.html` to build the single-file exercise.
+
+中文示例中，书店先发出申请，然后有人登记答复，最后才补齐原件。勾选第一个选项，可以看到两条引用只缺同一封信。勾选第二个选项，会把导航链接误作凭据，产生一个循环。完整的记录也可以是一封拒绝信。
+
+### When a request has a history
+
+For an event log with revisions, count the requests still open at the review time. If two answers disagree, check whether one explicitly replaces the other. The newer timestamp alone may leave both answers in effect.
+
+I also publish **Decision Queue**, a separate $19 offline tool for comparing two snapshots of a CSV or JSON Lines decision log. It flags missing evidence and conflicting answers. It is available on [AgentBuy](https://www.agentbuy.shop/marketplace/asset/ebb450e2-1499-4599-930e-12b3eba6baa8) and [Payaion](https://payaion.com/m/ThqShHjrin3B). I earn a share of sales. This MIT project and all 12 examples work independently.
 
 ## Reproduce the checks
 

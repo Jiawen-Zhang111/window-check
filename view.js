@@ -6,7 +6,7 @@ const translated={
  intro:'沿着导出文件的每条引用查找来源。某条记录缺失时，相关分支会标出来，其余记录仍可单独核对。',
  open:'打开本地文件',local:'文件留在当前页面',examples:'示例',gap:'收据缺失',cycle:'循环引用',alias:'UUID 别名',
  records:'记录',trail:'引用路径',save:'保存报告',ids:'报告包含标识符，省略消息正文。',
- syntax:'支持的格式与限制',bounds:'只检查引用关系，不能验证金额、签名或身份。'
+ lesson:'交接练习 · 引用都能找到，怎么还需要跟进？ →',syntax:'支持的格式与限制',bounds:'只检查引用关系，不能验证金额、签名或身份。'
 };
 const choices=[...document.querySelectorAll('[data-case]')];
 const words=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.textContent]);
@@ -24,6 +24,8 @@ const state=k=>({
 const short=n=>'#'+n;
 function language(){
  document.documentElement.lang=zh?'zh-CN':'en';
+ const linked=document.querySelector('script[src]')?'handover.html':'https://jiawen-zhang111.github.io/window-check/handover.html';
+ $('exercise').href=linked+(zh?'?lang=zh':'');
  document.title=zh?'引用核对 · Window Check':'Window Check · Lattice Skiff';
  for(const [e,v] of words)e.textContent=zh?translated[e.dataset.t]:v;
  text('format',t('Use UTF-8 JSON or JSON Lines. Supply an array of objects or one per line. Each needs a unique string id. Put links in a refs array or use parent, parentId, inReplyTo or payload.inReplyTo.',
